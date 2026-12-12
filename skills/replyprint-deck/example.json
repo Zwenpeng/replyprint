@@ -1,0 +1,55 @@
+{
+  "title": "Research notes",
+  "axes": [
+    {
+      "name": "Reading order",
+      "labels": ["Finding first", "Method first"],
+      "rules": [
+        "For a paper note, lead with the observed finding, then describe how it was measured.",
+        "For a paper note, introduce the method and sample just before stating the finding."
+      ],
+      "pairs": [
+        [
+          "Summarize our toy example with 30 readers.",
+          "Readers finished the short version two minutes faster on average in a timed comparison with 30 readers.",
+          "In a timed comparison with 30 readers, the short version took two minutes less on average."
+        ],
+        [
+          "Summarize the synthetic evaluation of ten queries.",
+          "The new index found eight target pages in the top five results across ten synthetic queries.",
+          "Across ten synthetic queries, the new index found eight target pages in the top five results."
+        ],
+        [
+          "Summarize the note about our interview pilot.",
+          "Missed reminders were the most common complaint in five pilot interviews.",
+          "In five pilot interviews, the most common complaint was missed reminders."
+        ]
+      ]
+    },
+    {
+      "name": "Open questions",
+      "labels": ["Research question", "Next experiment"],
+      "rules": [
+        "End research notes with one open question that follows from the evidence.",
+        "End research notes with one small experiment addressing a gap in the evidence."
+      ],
+      "pairs": [
+        [
+          "Close a note about testing only English prompts.",
+          "Would the pattern hold for prompts written in Spanish?",
+          "Repeat the comparison with a matched set of Spanish prompts."
+        ],
+        [
+          "Close a note about an evaluation on a single laptop.",
+          "How much does the result depend on the machine?",
+          "Repeat the same run on a second machine and compare timings."
+        ],
+        [
+          "Close a note about a study with experienced editors.",
+          "Would first-time editors see the same benefit?",
+          "Run a pilot with first-time editors and compare the benefit."
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+name: Suggest a preference pair
+description: Help improve a comparison or propose a new deck.
+body:
+  - type: textarea
+    id: example
+    attributes:
+      label: Prompt and two plausible replies
+      description: Use fictional details and write original examples.
+    validations:
+      required: true
+  - type: textarea
+    id: rule
+    attributes:
+      label: Which single behavior should change between these replies?
+    validations:
+      required: true
