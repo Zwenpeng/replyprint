@@ -111,6 +111,31 @@ dialog input,dialog textarea{width:100%;margin:8px 0 12px}
 dialog textarea{resize:vertical;min-height:148px;font:14px/1.5 Consolas,monospace}
 dialog a{color:var(--blue)}
 .error,.warning{color:#9b3217}
+[hidden]{display:none!important}
+.revert,.prints .hint{margin:12px 0}
+.revert,#draft-panel .tools button{font-size:13px;color:var(--blue)}
+dialog:has(#draft-panel){width:min(700px,95%);max-height:92dvh;padding-bottom:0}
+#draft-panel label{font-weight:600;font-size:14px}
+#draft-panel textarea{height:clamp(160px,26vh,300px);font:15px/1.55 Sans,"Microsoft YaHei",sans-serif}
+#draft-panel button{overflow-wrap:anywhere;max-width:100%}
+.source-file{background:var(--bg);padding:14px;border-radius:12px}
+.source-file input{flex:1;min-width:120px;width:auto;font-size:13px}
+#edit-status:empty{display:none}
+#draft-panel .actions{position:sticky;bottom:0;margin:16px -6px 0;padding:13px 6px 18px;background:white;border-top:1px solid var(--line);box-shadow:0 -10px 12px #ffffffcf}
+#draft-panel .actions button{min-width:0}
+#draft-panel .actions .primary{flex:1}
+#draft-panel .actions .secondary{flex-shrink:0}
+#draft-panel .file-slot{position:relative;display:flex;flex:1;align-items:center;gap:10px;min-width:0;margin:10px 0;padding:7px;border:1px solid var(--line);border-radius:10px;background:white}
+#draft-panel .file-slot:focus-within{outline:3px solid #867dff;outline-offset:2px}
+#draft-panel .file-slot input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0;cursor:pointer}
+.file-slot strong{flex:none;background:#eae8fe;color:var(--blue);border-radius:6px;font-size:13px;font-weight:600;padding:6px 10px}
+.file-slot span{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.file-slot:hover strong{background:#dbd7ff}
+#draft-panel details{margin:8px 0;padding:10px 14px}
+#draft-panel pre{max-height:235px;overflow:auto;margin:10px 0 0;background:#edfaf2;padding:10px;border-radius:8px;font:13px/1.5 Consolas,monospace;overflow-wrap:anywhere}
+#draft-panel #prior pre{background:#fff1ef}
+#draft-panel #full pre{background:var(--bg)}
+#draft-panel summary{font-weight:550;font-size:14px}
 #notice:not(:empty){position:fixed;left:50%;transform:translateX(-50%);bottom:5vh;background:#18181c;color:white;padding:12px 25px;border-radius:24px;z-index:10}
 @media(hover:hover){
   a:hover,button:not(:disabled):not(.primary):hover{color:var(--blue)}
@@ -173,6 +198,11 @@ dialog a{color:var(--blue)}
   .editor,details,.comparison{padding:15px}
   .actions button,.choices button{font-size:13px;padding:10px}
   .row,summary b{font-size:13px}
+  #draft-panel textarea{font-size:16px;height:22dvh}
+  #draft-panel .actions{gap:6px;padding-top:10px}
+  #draft-panel .actions button{padding:9px 7px}
+  #draft-panel .file-slot{flex-basis:55%}
+  .source-file{padding:11px}
   .ticket .micro,.ticket-info span{font-size:10px}
   .layout>.ticket{max-width:100%;grid-template-columns:75px 1fr;padding:15px}
   .layout>.ticket .bars{margin:7px 0}

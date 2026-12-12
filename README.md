@@ -35,10 +35,18 @@ Replyprint turns concrete choices into editable response preferences. It runs en
 | [Writing](https://zwenpeng.github.io/replyprint/?lang=en&deck=write) | Opening, sentence rhythm, voice, imagery, edit notes and titles |
 
 1. Pick A or B, or press S to skip. Each built-in deck starts with 12 pairs. Split votes and single votes trigger one follow-up per unsettled rule, up to 18 pairs total.
-2. Open a row in **Review your choices** to inspect the examples you picked. Switch the rule or omit it. Complete a second deck to combine preferences under separate task headings.
-3. Copy the text into custom instructions or download `AGENTS.md`, `CLAUDE.md` or `GEMINI.md`. Merge the relevant lines into existing project files and check for conflicts.
+2. Open a row in **Review your choices** to inspect the examples you picked. Switch the rule, omit it or select **Restore from votes** to undo an override. Complete a second deck to combine preferences under separate task headings.
+3. Copy the text into custom instructions or download `AGENTS.md`, `CLAUDE.md` or `GEMINI.md`. Use **Edit & merge** to adapt the draft or add it to an existing file.
 
-**Try a real comparison.** [Compare with a sample developer](https://zwenpeng.github.io/replyprint/?lang=en#v1-code-022002). Finish the coding deck and choose **Shared rules**. The downloaded file will contain only the preferences you both picked. To use this with a teammate, select **Compare with a friend** on your own result and send them your link.
+**Try a real comparison.** [Compare with a sample developer](https://zwenpeng.github.io/replyprint/?lang=en#v1-code-022002). Finish the coding deck. **Shared rules** is selected by default. The text, image and new comparison link now include only preferences you both picked. Switch to **My rules** for the full personal profile. To use this with a teammate, select **Compare with a friend** on your own result and send them your link.
+
+## Keep your project instructions
+
+Already have an `AGENTS.md`? Select **Edit & merge**, revise the generated draft, then choose your Markdown file. Check the proposed block and full preview. Download the separate `AGENTS.replyprint.md` copy and review it before adopting it in your project.
+
+- The first merge appends a block between `<!-- replyprint:start -->` and `<!-- replyprint:end -->`. Next time, load the merged file. Only that block is replaced. Review any manual edits inside the block before saving.
+- Use UTF-8 Markdown up to 1 MiB. Each marker must be on its own line. Duplicate, incomplete or misplaced markers and unclosed code fences stop the merge. Unmarked rules are preserved, so check for duplicates or conflicts with older files.
+- Draft edits affect that export only. **Copy draft** copies the instructions alone. The download includes the selected file when present. Closing the dialog discards both inputs.
 
 ## Make your own deck with an agent
 
@@ -58,8 +66,8 @@ Import the JSON locally. Check each resulting instruction before using it, espec
 ## What stays private?
 
 - The app has **no analytics, backend or remote inference**. The hosted edition loads static files from GitHub Pages. For offline use, [download one HTML file](https://github.com/Zwenpeng/replyprint/releases/latest/download/replyprint.html) and open it in a browser.
-- Built-in answers and overrides use browser local storage when available. **Reset deck** clears the current deck. Custom decks stay in memory for the current tab.
-- Sharing is optional. Anyone with the comparison link can decode the deck and six final choices, including manual changes and omissions. The fragment contains no individual votes. The PNG contains the visible labels. Keep both private if you prefer.
+- Built-in answers and overrides use local storage when available and sync between tabs on the same origin. **Reset deck** clears the current deck. Custom decks stay in memory for the current tab.
+- Sharing is optional. Anyone with a comparison link can decode its deck and six positions. Shared links omit disagreements. Personal links include all final choices and overrides. The PNG shows the selected profile. Neither format includes individual votes, edited drafts or project files. When combining decks, only the instruction text spans multiple decks.
 - The print is generated artwork. No biometric input is collected. The rule selection is deterministic given your choices. This is a preference elicitation tool, with no model training, personality assessment or guarantee of model compliance.
 
 ## Run from source

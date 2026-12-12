@@ -8,7 +8,7 @@ for (const font of ['sans','serif','italic']) {
   css = css.replace(path, 'data:font/woff2;base64,' + await base64(path))
 }
 // The release is one file. Keep imports single-line and modules in dependency order.
-const js = (await Promise.all(['core','daily','code','write','print','app'].map(name => read(name + '.js'))))
+const js = (await Promise.all(['core','daily','code','write','print','merge','editor','app'].map(name => read(name + '.js'))))
   .join('\n').replace(/^import .*$/gm,'').replace(/^export /gm,'')
 const licenses = await Promise.all(['DM-Sans','Instrument-Serif'].map(name => read('fonts/' + name + '-OFL.txt')))
 const logo = 'data:image/svg+xml;base64,' + await base64('icon.svg')

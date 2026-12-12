@@ -1,14 +1,14 @@
 {
   "name": "replyprint",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "module",
   "license": "MIT",
   "description": "Choose the replies you like. Get portable instructions for your AI.",
   "scripts": {
     "start": "node scripts/serve.mjs",
     "build": "node scripts/build.mjs",
-    "test": "node --test test/core.test.mjs",
+    "test": "node --test test/core.test.mjs test/merge.test.mjs",
     "test:browser": "node scripts/build.mjs && node test/browser.mjs"
   },
   "engines": { "node": ">=20" },

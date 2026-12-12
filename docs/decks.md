@@ -35,6 +35,6 @@ A built-in profile link ends with a fragment such as `#v1-code-022002`. The deck
 - 1 omits the rule.
 - 2 selects the second rule.
 
-The recipient sees the comparison after finishing that deck. A shared export includes a rule only if both final states agree on the same non-empty choice. Overrides count. No raw answers, custom content or remote identifier are required. A link can be edited by anyone and does not establish identity.
+The recipient sees the comparison after finishing that deck. A shared export includes a rule only if both final states agree on the same non-empty choice. Overrides count. Shared mode is the default on entry and reload. In this mode newly generated links encode all unmatched positions as 1. The card is drawn from the same filtered vector. Selecting My rules restores the full personal vector for exports. No raw answers, custom content or remote identifier are required. A link can be edited by anyone and does not establish identity.
 
 For a detailed implementation, see [core.js](../site/core.js) and [the regression tests](../test/core.test.mjs).

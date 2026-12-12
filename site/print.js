@@ -43,7 +43,7 @@ export function drawPrint(canvas, vector, ink = '#dedfff', accent = '#dcff77') {
   ctx.restore()
 }
 
-export function printCard(deck, values, zh) {
+export function printCard(deck, values, zh, shared = false) {
   const card = document.createElement('canvas')
   card.width = 1200
   card.height = 750
@@ -60,7 +60,8 @@ export function printCard(deck, values, zh) {
     ctx.fillText(text, 68, y, 520)
   }
   line('Replyprint', 99, '650 52px Sans, sans-serif', '#fff')
-  line(deck.title.toUpperCase(), 167, 'bold 26px monospace', '#dcff77')
+  const suffix = shared ? (zh ? ' · 共同规则' : ' · SHARED') : ''
+  line(deck.title.toUpperCase() + suffix, 167, 'bold 26px monospace', '#dcff77')
   deck.axes.forEach((axis, i) => {
     const value = values[i]
     const text = value ? axis.labels[value < 0 ? 0 : 1] : '—'
