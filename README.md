@@ -10,7 +10,18 @@
 [![Release](https://img.shields.io/github/v/release/Zwenpeng/replyprint?color=392ee1)](https://github.com/Zwenpeng/replyprint/releases/latest)
 [![License](https://img.shields.io/badge/license-MIT-392ee1)](LICENSE)
 
+[![Watch the 66-second Replyprint demo with Mandarin narration and Chinese and English subtitles](site/cover.jpg)](https://zwenpeng.github.io/replyprint/watch.html?lang=en)
+
+[**Watch the demo**](https://zwenpeng.github.io/replyprint/watch.html?lang=en) · [1080p MP4](https://github.com/Zwenpeng/replyprint/releases/download/v1.1.0/Replyprint.mp4) · [Bilingual subtitles](https://github.com/Zwenpeng/replyprint/releases/download/v1.1.0/Replyprint.bilingual.srt)
+
+<sub>AI-generated Mandarin narration · Chinese and English captions</sub>
+
+<details>
+<summary>Quick silent preview</summary>
+
 [![Choosing replies, reviewing the generated instructions and comparing with a friend](docs/tour.gif)](https://zwenpeng.github.io/replyprint/?lang=en)
+
+</details>
 
 </div>
 

@@ -10,7 +10,18 @@
 [![版本](https://img.shields.io/github/v/release/Zwenpeng/replyprint?color=392ee1)](https://github.com/Zwenpeng/replyprint/releases/latest)
 [![许可证](https://img.shields.io/badge/license-MIT-392ee1)](LICENSE)
 
+[![观看 66 秒演示，从选择回答到合并项目指令](site/cover.jpg)](https://zwenpeng.github.io/replyprint/watch.html?lang=zh)
+
+[**在线观看**](https://zwenpeng.github.io/replyprint/watch.html?lang=zh) · [下载 1080p 高清视频](https://github.com/Zwenpeng/replyprint/releases/download/v1.1.0/Replyprint.mp4) · [下载双语字幕](https://github.com/Zwenpeng/replyprint/releases/download/v1.1.0/Replyprint.bilingual.srt)
+
+<sub>普通话 AI 合成旁白 · 中英双语字幕</sub>
+
+<details>
+<summary>展开查看静音动图</summary>
+
 [![实际演示，从选择回答到生成规则，再到两个人对比偏好](docs/tour.gif)](https://zwenpeng.github.io/replyprint/?lang=zh)
+
+</details>
 
 </div>
 

@@ -4,6 +4,7 @@ import { extname } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
 const types = { '.html':'text/html', '.js':'text/javascript', '.css':'text/css',
+  '.jpg':'image/jpeg', '.mp4':'video/mp4',
   '.woff2':'font/woff2', '.txt':'text/plain', '.svg':'image/svg+xml', '.png':'image/png' }
 
 export async function serve(port = 0) {
@@ -14,8 +15,20 @@ export async function serve(port = 0) {
     if (type && /^\/(fonts\/)?[a-zA-Z0-9-]+\.[a-z0-9]+$/.test(path)) {
       try {
         const data = await readFile(new URL('../site' + path, import.meta.url))
-        res.writeHead(200, { 'Content-Type':type, 'Cache-Control':'no-store' })
-        return res.end(data)
+        const headers = { 'Content-Type':type, 'Cache-Control':'no-store', 'Content-Length':data.length }
+        if (type === 'video/mp4') {
+          headers['Accept-Ranges'] = 'bytes'
+          const range = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range || '')
+          if (range && req.method === 'GET') {
+            const start = Number(range[1])
+            const end = Math.min(data.length - 1, range[2] ? Number(range[2]) : Infinity)
+            if (start > end) return res.writeHead(416, { 'Content-Range':'bytes */' + data.length }).end()
+            headers['Content-Range'] = 'bytes ' + start + '-' + end + '/' + data.length
+            headers['Content-Length'] = end - start + 1
+            return res.writeHead(206, headers).end(data.subarray(start,end + 1))
+          }
+        }
+        return res.writeHead(200, headers).end(data)
       } catch { /* Handle missing assets below. */ }
     }
     res.writeHead(404).end()

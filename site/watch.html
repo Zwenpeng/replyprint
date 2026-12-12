@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Replyprint · 观看演示 / Watch the demo</title>
+  <meta name="description" content="A 66-second introduction to Replyprint. Mandarin narration with Chinese and English captions.">
+  <meta property="og:image" content="https://zwenpeng.github.io/replyprint/cover.jpg">
+  <meta property="og:title" content="Replyprint · 选出你喜欢的回答，生成你的 AI 指令">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    :root{--blue:#392ae4}
+    body{max-width:1410px}
+    html[lang="en"] [lang="zh-CN"],html[lang="zh-CN"] [lang="en"]{display:none}
+    .wordmark{font-size:25px;font-weight:750;letter-spacing:-1px}
+    header nav{gap:20px}
+    main{margin:clamp(26px,5.5vh,84px) auto 32px;display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:38px;align-items:center}
+    video{width:100%;height:auto;aspect-ratio:16/9;display:block;background:#151425;box-shadow:0 12px 36px #14142b21;border-radius:18px}
+    .chapters h1{font:650 25px/1.3 Sans,"Microsoft YaHei",sans-serif;letter-spacing:-.03em}
+    .chapters p,.caption{line-height:1.7;font-size:14px;color:#595966;margin:10px 0 20px}
+    .chapters button,details button{width:100%;text-align:left;justify-content:flex-start;gap:17px;padding:13px;border:0;border-radius:9px;font-size:16px}
+    .chapters button[aria-current=true],details button[aria-current=true]{background:#e5e3fd;color:#3322bd}
+    time{font:14px Consolas,monospace;color:var(--blue);flex:none;white-space:nowrap}
+    .links{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:24px}
+    .links a{padding:8px 0;color:var(--blue);font-size:15px}
+    .links span{display:flex;gap:20px;flex-wrap:wrap}
+    .links a::after{content:'↗'}
+    details{margin:18px 0 40px}
+    #lines{margin-top:10px}
+    #lines button span{line-height:1.45}
+    #lines button small{display:block;margin-top:4px;font-size:14px}
+    @media(max-width:1000px){
+      main{grid-template-columns:1fr;gap:23px;margin-top:24px}
+      .chapters p{margin:7px 0}
+      #chapters{display:flex;flex-wrap:wrap;gap:5px}
+      .chapters button{width:auto;font-size:14px;gap:6px;padding:10px;background:#ebeae5}
+      .links span{gap:9px 17px}
+      .links a{font-size:14px}
+      .wordmark{font-size:20px;gap:6px}
+      .wordmark img{width:28px;height:28px}
+      header nav{gap:10px}
+      header .primary{padding:8px 12px}
+      .links{margin-top:0}
+      video{border-radius:12px}
+    }
+    @media(max-width:420px){.chapters button{flex:1 1 44%}header .primary{font-size:13px}.wordmark{font-size:18px}#lines button{gap:10px;padding:10px 2px}}
+  </style>
+</head>
+<body>
+  <header>
+    <a class="wordmark" href="./"><img width="34" height="34" alt="" src="icon.svg">Replyprint</a>
+    <nav>
+      <a id="language" class="lang" href="?lang=en">EN</a>
+      <a class="primary" id="try" href="./?lang=zh&amp;deck=code"><b lang="zh-CN">试试编程题组</b><b lang="en">Try coding</b> →</a>
+    </nav>
+  </header>
+  <main>
+    <video preload="metadata" width="1280" height="720" controls playsinline poster="player.jpg" src="demo.mp4" aria-label="Replyprint demo · 普通话，中英双语字幕">
+      <a href="demo.mp4">MP4</a>
+    </video>
+    <section class="chapters">
+      <h1><span lang="zh-CN">用 66 秒认识 Replyprint</span><span lang="en">Replyprint in 66 seconds</span></h1>
+      <p lang="zh-CN">普通话 AI 合成旁白 · 中英双语字幕</p>
+      <p lang="en">AI-generated Mandarin narration with Chinese and English subtitles.</p>
+      <div id="chapters"></div>
+    </section>
+  </main>
+  <div class="links">
+    <span>
+      <a href="https://github.com/Zwenpeng/replyprint/releases/download/v1.1.0/Replyprint.mp4"><b lang="zh-CN">下载 1080p 高清版</b><b lang="en">Download 1080p</b></a>
+      <a href="https://github.com/Zwenpeng/replyprint/releases/download/v1.1.0/Replyprint.bilingual.srt"><b lang="zh-CN">双语字幕 SRT</b><b lang="en">Bilingual SRT</b></a>
+    </span>
+    <a href="https://github.com/Zwenpeng/replyprint">GitHub</a>
+  </div>
+  <details>
+    <summary><b lang="zh-CN">逐句查看中英字幕</b><b lang="en">Read the bilingual transcript</b></summary>
+    <div id="lines"></div>
+  </details>
+  <script>
+    const search = new URLSearchParams(location.search)
+    const en = search.has('lang') ? search.get('lang') === 'en' : !navigator.language.startsWith('zh')
+    document.documentElement.lang = en ? 'en' : 'zh-CN'
+    const language = document.querySelector('#language')
+    language.href = en ? '?lang=zh' : '?lang=en'
+    language.textContent = en ? '中文' : 'EN'
+    if (en) document.querySelector('#try').href = './?lang=en&deck=code'
+    const chapters = [
+      [0, '只想修一处', 'One small fix'],
+      [13.5, '选择回答', 'Pick replies'],
+      [30.3, '核对规则', 'Review rules'],
+      [41.2, '对比偏好', 'Compare preferences'],
+      [48.27, '合并文件', 'Merge files'],
+      [57.87, '离线使用', 'Work offline']
+    ]
+    const lines = [
+      [0.37,"让 AI 修一个小问题，","You ask AI for one small fix."],
+      [2.63,"它却顺手重写了半个项目。","It rewrites half the project."],
+      [5.43,"你希望它只修这里，还是顺便整理代码？","Would you prefer a small patch or some cleanup too?"],
+      [9.1,"用 Replyprint，把这样的选择变成给 AI 的指令。","Replyprint turns choices like these into instructions for your AI."],
+      [13.57,"日常、编程、写作。我们先试试编程。","Everyday, coding, writing. Let’s try coding."],
+      [17.93,"同一个问题，看看这两种回答。","One question, two possible replies."],
+      [20.73,"这次，我选只修问题。","I’ll go with the smaller fix."],
+      [23.2,"换个场景，我又选了同样的做法。","In a different situation, I make the same choice."],
+      [26.13,"如果两次选得不一样，它会换个例子再问一次。","If your choices differ, you’ll get one more example."],
+      [30.37,"看，刚才的选择变成了一条规则。","See how those choices became a rule?"],
+      [33.63,"修复时缩小改动范围，其他建议单独列出。","Keep fixes focused. List other suggestions separately."],
+      [37.87,"点开它，还能看到你当时选过的回答。","Open a rule to see the replies behind it."],
+      [41.27,"把链接发给同事，就能对比彼此的偏好。","Share a link to compare preferences with a teammate."],
+      [45,"这六条里，我们有四条达成了共识。","We agree on four of the six rules."],
+      [48.33,"想把这四条用到项目里？选中已有的指令文件。","To use those four rules, select your project’s instruction file."],
+      [52.93,"预览改动，下载合并后的副本。原文件保持不变。","Preview the changes and download a copy. The original stays intact."],
+      [57.93,"不用注册，下载后还能离线使用。","No sign-up. Download the app to use it offline."],
+      [61.2,"现在，选出你喜欢的第一条回答吧。","Which reply would you keep? Try it now."]
+    ]
+    const player = document.querySelector('video')
+    function list(target, rows, bilingual) {
+      const buttons = rows.map(([at, zh, english]) => {
+        const button = document.createElement('button')
+        const time = document.createElement('time')
+        time.textContent = [Math.floor(at / 60), Math.floor(at % 60)].map(n => String(n).padStart(2, '0')).join(':')
+        const label = document.createElement('span')
+        label.textContent = en ? english : zh
+        if (bilingual) {
+          const extra = document.createElement('small')
+          extra.textContent = en ? zh : english
+          label.append(extra)
+        }
+        button.append(time, label)
+        button.onclick = () => {
+          player.currentTime = at
+          player.play().catch(() => player.focus())
+          if (player.getBoundingClientRect().top < -60) player.scrollIntoView({block:'center'})
+        }
+        document.querySelector(target).append(button)
+        return button
+      })
+      function sync() {
+        buttons.forEach((button,i) => {
+          const here = player.currentTime >= rows[i][0] && (!rows[i+1] || player.currentTime < rows[i+1][0])
+          button.setAttribute('aria-current',String(here))
+        })
+      }
+      sync()
+      player.addEventListener('timeupdate', sync)
+    }
+    list('#chapters',chapters,false)
+    list('#lines',lines,true)
+  </script>
+</body>
+</html>
